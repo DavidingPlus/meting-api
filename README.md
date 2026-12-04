@@ -59,15 +59,23 @@ More info https://github.com/xizeyoupan/MetingJS
 
 ### 手动部署
 
-需要克隆项目到本地，node版本>=18。
+需要克隆项目到本地，Node.js 版本 >=18.12，包管理器使用 pnpm 10.33.0。
 
+```powershell
+npm install --global pnpm@10.33.0
+pnpm install
 ```
-npm i
+
+构建和测试：
+
+```powershell
+pnpm build:all
+pnpm test
 ```
 
 #### Node
 
-`node node.js`
+`pnpm start:node`
 
 <details>
 
@@ -75,7 +83,7 @@ npm i
 
 #### Deno
 
-`deno run --allow-net --allow-env dist/deno.js`
+先执行 `pnpm build:all`，再执行 `pnpm start:deno`。
 
 或者直接下载action中的文件运行。
 
