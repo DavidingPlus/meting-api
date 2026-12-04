@@ -14,11 +14,12 @@ ENV PORT=${PORT:-3000}
 RUN addgroup -g ${GID} --system meting \
     && adduser -G meting --system -D -s /bin/sh -u ${UID} meting
 
-RUN npm i
+RUN npm install --global pnpm@10.33.0 \
+    && pnpm install --no-frozen-lockfile
 
 RUN chown -R meting:meting /app
 USER meting
 
 EXPOSE ${PORT}
 
-CMD ["node", "/app/node.js"]
+CMD ["node", "/app/server.js"]

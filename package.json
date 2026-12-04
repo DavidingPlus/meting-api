@@ -2,18 +2,28 @@
   "name": "meting-backend-js",
   "version": "1.1.2",
   "description": "",
-  "main": "node.js",
+  "main": "server.js",
+  "packageManager": "pnpm@10.33.0",
   "scripts": {
     "build:all": "node esbuild.config.js",
-    "start:node": "node node.js",
+    "start:node": "node server.js",
     "start:deno": "deno run --allow-net --allow-env dist/deno.js",
     "test": "vitest run",
-    "patch": "npm version patch && git push origin main && git push origin --tags",
-    "minor": "npm version minor && git push origin main && git push origin --tags",
-    "major": "npm version major && git push origin main && git push origin --tags"
+    "patch": "pnpm version patch && git push origin main && git push origin --tags",
+    "minor": "pnpm version minor && git push origin main && git push origin --tags",
+    "major": "pnpm version major && git push origin main && git push origin --tags"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=18.12.0",
+    "pnpm": "10.33.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ],
+    "ignoredBuiltDependencies": [
+      "core-js"
+    ]
   },
   "type": "module",
   "author": "xizeyoupan",
