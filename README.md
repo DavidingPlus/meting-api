@@ -91,17 +91,21 @@ pnpm test
 
 ### Docker部署
 
-运行下面的命令下载 Meting-API 镜像
+本仓库通过 GitHub Actions 将镜像发布到 GHCR。推送 `v*` 标签时发布对应版本标签，并更新 `latest`；每次发布还会生成一个包含提交 SHA 的标签。
+
+首次发布的镜像默认可能是私有的，需要在 GitHub Packages 中将其设为公开，或在服务器上先登录 GHCR。镜像发布后，在服务器上拉取：
 
 ```
-docker pull intemd/meting-api:latest
+docker pull ghcr.io/davidingplus/meting-api:latest
 ```
 
 然后运行 Meting-API 即可
 
 ```
-docker run -d --name meting -p 3000:3000 intemd/meting-api:latest
+docker run -d --name meting --restart unless-stopped -p 3000:3000 ghcr.io/davidingplus/meting-api:latest
 ```
+
+部署在海外时，在 `docker run` 中添加 `-e OVERSEAS=1`；国内部署不要设置此变量。启动后访问 `http://服务器地址:3000/test` 检查服务，并实际测试音乐播放。
 
 ### 部署到vercel
 
