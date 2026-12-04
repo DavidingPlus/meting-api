@@ -49,10 +49,10 @@ await esbuild.build({
     external: [],
     plugins: [
         textReplace({
-            include: new RegExp("src/providers/netease/crypto\.js"),
+            include: /src[\\/]providers[\\/]netease[\\/]crypto\.js$/,
             pattern: [
                 ["import crypto from 'crypto-browserify'", "import crypto from 'https://esm.sh/crypto-browserify@3.12.0'"],
-                ["import { Buffer } from 'buffer/index.js'","import { Buffer } from 'https://esm.sh/buffer@6.0.3'"]
+                ["import { Buffer } from 'buffer/index.js'", "import { Buffer } from 'https://esm.sh/buffer@6.0.3'"]
             ]
         }),
         resolve({
