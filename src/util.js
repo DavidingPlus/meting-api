@@ -98,7 +98,12 @@ export const get_url = (ctx) => {
   const runtime = get_runtime()
   const perfix = ctx.req.header('X-Forwarded-Host') || ctx.req.header('X-Forwarded-Url')
   let req_url = perfix ? perfix + getPathFromURL(ctx.req.url.split('?')[0]) : ctx.req.url.split('?')[0]
-  if (!req_url.startsWith('http')) req_url = 'http://' + req_url
+  const protocol = ctx.req.header('X-Forwarded-Proto')?.split(',')[0].trim().toLowerCase()
+  if (!req_url.startsWith('http')) req_url = new URL(ctx.req.url).protocol + '//' + req_url
+  // TLS 在反向代理终止时，返回给浏览器的链接仍需使用外部协议。
+  if (protocol === 'http' || protocol === 'https') {
+    req_url = req_url.replace(/^https?:\/\//, protocol + '://')
+  }
   if (runtime === 'vercel') req_url = req_url.replace('http://', 'https://')
   return req_url
 }
