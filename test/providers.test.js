@@ -34,6 +34,11 @@ test('test api', async () => {
             continue
         }
         for (const type in examples[provider_name]) {
+            // GitHub runner 可能被 GD 拒绝访问；仅跳过真实音频解析，模拟测试照常运行。
+            if (provider_name === 'netease_gd' && type === 'url' && process.env.GITHUB_ACTIONS === 'true') {
+                console.log('Skipping GD live audio lookup on GitHub Actions; mocked GD tests still run.')
+                continue
+            }
 
             const url = `http://localhost:3000/api?server=${provider_name}&type=${type}&id=${examples[provider_name][type].value}`
             const is_gd = provider_name === 'netease_gd'
