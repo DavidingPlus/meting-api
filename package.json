@@ -1,6 +1,6 @@
 {
   "name": "meting-backend-js",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "",
   "main": "server.js",
   "packageManager": "pnpm@10.33.0",
