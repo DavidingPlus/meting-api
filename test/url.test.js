@@ -51,7 +51,7 @@ test('Vercel keeps HTTPS when no forwarded protocol is supplied', async () => {
     expect(await response.text()).toBe('https://music.example.com/api')
 })
 
-test.each(['netease'])('playlist behind an HTTPS proxy returns usable HTTPS lyric and media links: %s', async server => {
+test.each(['netease', 'netease_gd'])('playlist behind an HTTPS proxy returns usable HTTPS lyric and media links: %s', async server => {
     const lyric = '[00:00.000] test lyric'
     const handle = vi.fn(async type => type === 'lrc'
         ? { lyric, tlyric: '' }

@@ -14,6 +14,10 @@ export default {
         "url": { "show": false, "value": "473403185" },
         "search": { "show": true, "value": "KN33S0XXX" },
     },
+    "netease_gd": {
+        "playlist": { "show": true, "value": "6907557348" },
+        "url": { "show": false, "value": "18520488" },
+    },
     // "ytmusic": {
     //     "playlist": { "show": true, "value": "RDCLAK5uy_l12ynH8dyLsBmE11ToAHLm9P04NS2i9ME" },
     //     "song": { "show": true, "value": "G3s98l2-GXg" }

@@ -1,5 +1,6 @@
 import tencent from "./tencent/index.js"
 import netease from './netease/index.js'
+import netease_gd from './netease_gd/index.js'
 import ytmusic from './ytmusic/index.js'
 import spotify from "./spotify/index.js"
 
@@ -10,6 +11,7 @@ class Providers {
 
         tencent.register(this)
         netease.register(this)
+        netease_gd.register(this)
         ytmusic.register(this)
         spotify.register(this)
 

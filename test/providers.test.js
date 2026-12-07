@@ -36,8 +36,10 @@ test('test api', async () => {
         for (const type in examples[provider_name]) {
 
             const url = `http://localhost:3000/api?server=${provider_name}&type=${type}&id=${examples[provider_name][type].value}`
+            const is_gd = provider_name === 'netease_gd'
+            const max_attempts = is_gd ? 3 : 5
             let res, count = 0
-            while (count < 5) {
+            while (count < max_attempts) {
                 res = await app.request(url)
                 console.log("testing " + url)
                 console.log(res.status)
@@ -45,14 +47,22 @@ test('test api', async () => {
                     break
                 } else {
                     count++
-                    console.log("retrying " + count)
-                    await new Promise(resolve => setTimeout(resolve, 1000))
+                    console.error(await res.text())
+                    if (count >= max_attempts || (is_gd && ![502, 504].includes(res.status))) break
+                    // GD 错误会缓存 15 秒，必须等缓存过期后再重试。
+                    const delay = is_gd ? 16000 : 1000
+                    console.log(`retrying ${count} after ${delay / 1000}s`)
+                    await new Promise(resolve => setTimeout(resolve, delay))
                 }
             }
 
             expect(res).toBeDefined()
             expect(res.status).toBeGreaterThanOrEqual(200)
             expect(res.status).toBeLessThan(400)
+            if (is_gd && type === 'url') {
+                expect(res.status).toBe(302)
+                expect(new URL(res.headers.get('Location')).protocol).toBe('https:')
+            }
         }
 
     }
