@@ -118,6 +118,8 @@ GitHub Actions 环境（`GITHUB_ACTIONS=true`）仅跳过 GD 播放链接的真�
 
 ### Docker部署
 
+官方 Docker 镜像仅提供 `linux/amd64`，适用于 x86-64 Linux 环境；不提供 ARM 架构镜像。
+
 本仓库通过 GitHub Actions 将镜像发布到 GHCR。推送 `v*` 标签时发布对应版本标签，并更新 `latest`；每次发布还会生成一个包含提交 SHA 的标签。
 
 首次发布的镜像默认可能是私有的，需要在 GitHub Packages 中将其设为公开，或在服务器上先登录 GHCR。镜像发布后，在服务器上拉取：
